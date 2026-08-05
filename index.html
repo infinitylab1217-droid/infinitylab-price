@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 영상 제작 서비스 단가 안내 — 인피니티랩</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Apple SD Gothic Neo', '맑은 고딕', 'Malgun Gothic', sans-serif;
+    color: #222;
+    background: #fff;
+    font-size: 9.5pt;
+    line-height: 1.75;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @media screen {
+    body { background: #ddd; padding: 28px 0 40px; }
+    .page { box-shadow: 0 4px 20px rgba(0,0,0,0.13); margin-bottom: 28px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 12mm 15mm;
+      margin: 0;
+      box-shadow: none;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .no-print { display: none !important; }
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 16mm 18mm 18mm;
+    position: relative;
+    background: #fff;
+  }
+  .pn {
+    position: absolute;
+    bottom: 14mm;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 8pt;
+    color: #bbb;
+  }
+  .print-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 100;
+    background: #111; color: #fff; border: none;
+    padding: 12px 26px; border-radius: 8px;
+    font-size: 10pt; font-weight: 600; cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+    font-family: sans-serif;
+    letter-spacing: 0.3px;
+  }
+  .print-btn:hover { background: #333; }
+
+  /* 헤더 */
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5px solid #111;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .brand-name {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: 1.5px;
+  }
+  .brand-sub {
+    font-size: 8pt;
+    color: #888;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  .doc-label {
+    font-size: 8pt;
+    color: #888;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .doc-title {
+    font-size: 19pt;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 5px;
+    padding: 20px 0 16px;
+    margin-bottom: 6px;
+    color: #111;
+  }
+  .doc-desc {
+    text-align: center;
+    font-size: 9.5pt;
+    color: #666;
+    margin-bottom: 22px;
+    line-height: 1.9;
+  }
+
+  /* 안내 배너 */
+  .intro-banner {
+    background: #f5f5f5;
+    border-left: 3px solid #111;
+    padding: 11px 16px;
+    margin-bottom: 22px;
+    font-size: 9pt;
+    color: #444;
+    line-height: 1.9;
+  }
+  .intro-banner b { color: #111; }
+
+  /* 섹션 타이틀 */
+  .section-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #111;
+    margin: 20px 0 9px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #e0e0e0;
+    letter-spacing: 0.2px;
+  }
+
+  /* 단가표 */
+  .service-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 9pt;
+  }
+  .service-table th, .service-table td {
+    border: 1px solid #ddd;
+    padding: 9px 12px;
+    vertical-align: middle;
+    word-break: keep-all;
+  }
+  .service-table th {
+    background: #111;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    font-size: 8.5pt;
+  }
+  .service-table td { color: #333; }
+  .service-table td.center { text-align: center; }
+  .service-table td.right { text-align: right; font-variant-numeric: tabular-nums; }
+  .service-table tr.section-head td {
+    background: #f0f0f0;
+    font-weight: 700;
+    color: #222;
+    font-size: 9pt;
+    border-top: 2px solid #bbb;
+    letter-spacing: 0.3px;
+  }
+  .service-table tr.addon td { color: #555; background: #fafafa; }
+  .service-table tr.example-head td {
+    background: #222;
+    color: #fff;
+    font-weight: 700;
+    font-size: 8.5pt;
+    border-top: 2px solid #111;
+  }
+  .service-table tr.example td {
+    color: #555;
+    font-size: 8.5pt;
+    background: #fafafa;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #333;
+    color: #fff;
+    font-size: 7.5pt;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .tag-blue { background: #0055cc; }
+  .tag-green { background: #1a7a3c; }
+
+  .price-main { font-size: 10.5pt; font-weight: 700; color: #111; }
+  .price-add { font-size: 10pt; font-weight: 700; color: #333; }
+
+  /* 안내 사항 */
+  .note {
+    font-size: 8.8pt;
+    color: #555;
+    line-height: 2;
+    margin-bottom: 18px;
+    word-break: keep-all;
+  }
+  .note b { color: #222; }
+  .note .highlight { color: #0055cc; font-weight: 600; }
+
+  /* 하단 서명 / 문의 */
+  .footer-area {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1.5px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .footer-block { }
+  .footer-label {
+    font-size: 7.5pt;
+    color: #aaa;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .footer-value {
+    font-size: 9pt;
+    color: #333;
+    line-height: 1.85;
+  }
+  .footer-value b { color: #111; font-size: 9.5pt; }
+
+  .contact-box {
+    text-align: right;
+    background: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    padding: 12px 16px;
+    border-radius: 4px;
+    min-width: 180px;
+  }
+  .contact-box .ctitle { font-size: 8pt; color: #888; margin-bottom: 5px; }
+  .contact-box .cname { font-size: 11pt; font-weight: 700; color: #111; margin-bottom: 3px; }
+  .contact-box .cinfo { font-size: 8.5pt; color: #555; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">PDF 저장</button>
+
+<!-- ========== PAGE 1 ========== -->
+<div class="page">
+
+  <div class="header-bar">
+    <div>
+      <div class="brand-name">INFINITY LAB</div>
+      <div class="brand-sub">AI 콘텐츠 제작 전문</div>
+    </div>
+    <div class="doc-label">
+      AI 영상 제작 서비스 단가 안내<br>
+      발행일: <span id="issueDate"></span> &nbsp;|&nbsp; 유효기간: 발행일로부터 30일
+    </div>
+  </div>
+
+  <div class="doc-title">AI 영상 제작 단가 안내</div>
+  <div class="doc-desc">
+    인피니티랩은 최신 AI 기술을 활용하여 브랜드 맞춤형 영상 콘텐츠를 제작합니다.<br>
+    기획 · 이미지 생성 · 영상 편집 · 납품까지 원스톱으로 진행합니다.
+  </div>
+
+  <div class="intro-banner">
+    <b>제공 서비스 범위</b> &nbsp;|&nbsp;
+    AI 이미지 생성 &nbsp;·&nbsp; AI 영상 클립 제작 &nbsp;·&nbsp; 자막 · BGM · SFX &nbsp;·&nbsp; 색보정 &nbsp;·&nbsp; 브랜드 로고 삽입 &nbsp;·&nbsp; MP4 FHD 납품<br>
+    <span style="color:#666;font-size:8.5pt;">※ 제품 이미지 · 브랜드 컬러 · 로고 등 클라이언트 소유 자료 제공 시 브랜드 맞춤 제작 가능</span>
+  </div>
+
+  <div class="section-title">제작 단가표 &nbsp;<span style="font-size:8.5pt;font-weight:400;color:#888;">(건당 기준 · VAT 별도)</span></div>
+
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th style="width:34%">제작 유형</th>
+        <th style="width:10%">형태</th>
+        <th style="width:15%">기준 분량</th>
+        <th style="width:19%">단가 (건)</th>
+        <th style="width:22%">비고</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- 숏폼 세로 -->
+      <tr class="section-head">
+        <td colspan="5">▸ 숏폼 — 세로형 (9:16) &nbsp;<span style="font-weight:400;font-size:8.5pt;color:#666;">| 인스타그램 릴스 · 유튜브 쇼츠 · 틱톡</span></td>
+      </tr>
+      <tr>
+        <td>
+          <b>AI 숏폼 기본</b><br>
+          <span style="font-size:7.8pt;color:#555;line-height:2;display:block;margin-top:3px;">
+            ・ AI 이미지 생성 (배경 · 캐릭터 · 오브젝트)<br>
+            ・ AI 영상 클립 전체 생성 (씬 단위)<br>
+            ・ 자막 디자인 + 타이밍 편집<br>
+            ・ BGM 선곡 및 음향 믹싱 / 효과음(SFX)<br>
+            ・ 색보정(Color Grading)<br>
+            ・ 브랜드 로고 / 워터마크 삽입<br>
+            ・ MP4 납품 (FHD 기준)
+          </span>
+        </td>
+        <td class="center">세로<br><span style="font-size:7.5pt;color:#aaa;">9:16</span></td>
+        <td class="center"><b>30초 이내</b></td>
+        <td class="right"><span class="price-main">600,000원</span></td>
+        <td class="center"><span class="tag">기본</span></td>
+      </tr>
+      <tr class="addon">
+        <td>
+          <b>분량 초과 추가금</b><br>
+          <span style="font-size:8pt;color:#aaa;">31초부터 10초 단위로 추가 적용</span>
+        </td>
+        <td class="center">—</td>
+        <td class="center">10초 단위</td>
+        <td class="right" style="color:#333;"><span class="price-add">+150,000원</span><br><span style="font-size:8pt;color:#aaa;">/ 10초당</span></td>
+        <td class="center" style="font-size:8pt;color:#888;">예) 40초 → +150,000<br>예) 60초 → +450,000</td>
+      </tr>
+      <tr class="addon" style="border-bottom: 2px solid #bbb;">
+        <td>
+          <b>대량 계약 할인</b><br>
+          <span style="font-size:8pt;color:#aaa;">월 8건 이상 계약 시 건당 단가 인하</span>
+        </td>
+        <td class="center">세로</td>
+        <td class="center">30초 이내</td>
+        <td class="right" style="color:#0055cc;"><span class="price-main" style="color:#0055cc;">500,000원</span><br><span style="font-size:8pt;color:#aaa;">/ 건</span></td>
+        <td class="center"><span class="tag tag-blue">대량 할인</span></td>
+      </tr>
+
+      <!-- 롱폼 가로 -->
+      <tr class="section-head">
+        <td colspan="5">▸ 롱폼 — 가로형 (16:9) &nbsp;<span style="font-weight:400;font-size:8.5pt;color:#666;">| 유튜브 · 홍보 영상 · 광고 영상</span></td>
+      </tr>
+      <tr>
+        <td>
+          <b>AI 롱폼 기본</b><br>
+          <span style="font-size:7.8pt;color:#555;line-height:2;display:block;margin-top:3px;">
+            ・ 숏폼 포함 항목 전체 (이미지·영상·자막·BGM·SFX·색보정)<br>
+            ・ 씬 기획 및 스토리 흐름 구성<br>
+            ・ 인트로 / 아웃트로 제작<br>
+            ・ 나레이션 자막 처리 (필요 시)<br>
+            ・ 장면 전환 효과 (트랜지션)<br>
+            ・ 고품질 색보정 및 정밀 편집<br>
+            ・ MP4 납품 (FHD 기준)
+          </span>
+        </td>
+        <td class="center">가로<br><span style="font-size:7.5pt;color:#aaa;">16:9</span></td>
+        <td class="center"><b>1분 이내</b><br><span style="font-size:7.5pt;color:#aaa;">(60초)</span></td>
+        <td class="right"><span class="price-main">2,000,000원</span></td>
+        <td class="center"><span class="tag">기본</span></td>
+      </tr>
+      <tr class="addon" style="border-bottom: 2px solid #bbb;">
+        <td>
+          <b>분량 초과 추가금</b><br>
+          <span style="font-size:8pt;color:#aaa;">61초부터 30초 단위로 추가 적용</span>
+        </td>
+        <td class="center">—</td>
+        <td class="center">30초 단위</td>
+        <td class="right" style="color:#333;"><span class="price-add">+500,000원</span><br><span style="font-size:8pt;color:#aaa;">/ 30초당</span></td>
+        <td class="center" style="font-size:8pt;color:#888;">예) 90초 → +500,000<br>예) 2분 → +1,000,000</td>
+      </tr>
+
+      <!-- 분량별 계산 예시 -->
+      <tr class="example-head">
+        <td colspan="5">분량별 금액 계산 예시 &nbsp;—&nbsp; 기준 분량 초과 시 단위별 추가 적용</td>
+      </tr>
+      <tr class="example">
+        <td>숏폼 30초 <span style="color:#0055cc;font-weight:600;">(기본)</span></td>
+        <td class="center">세로</td>
+        <td class="center">30초</td>
+        <td class="right"><b>600,000원</b></td>
+        <td class="center">기본 단가, 추가 없음</td>
+      </tr>
+      <tr class="example">
+        <td>숏폼 40초</td>
+        <td class="center">세로</td>
+        <td class="center">40초</td>
+        <td class="right"><b>750,000원</b></td>
+        <td class="center">기본 600,000 + 초과 10초 150,000</td>
+      </tr>
+      <tr class="example">
+        <td>숏폼 60초</td>
+        <td class="center">세로</td>
+        <td class="center">60초</td>
+        <td class="right"><b>1,050,000원</b></td>
+        <td class="center">기본 600,000 + 초과 30초 450,000</td>
+      </tr>
+      <tr class="example" style="border-top: 1.5px solid #ccc;">
+        <td>롱폼 1분 <span style="color:#0055cc;font-weight:600;">(기본)</span></td>
+        <td class="center">가로</td>
+        <td class="center">60초</td>
+        <td class="right"><b>2,000,000원</b></td>
+        <td class="center">기본 단가, 추가 없음</td>
+      </tr>
+      <tr class="example">
+        <td>롱폼 1분 30초</td>
+        <td class="center">가로</td>
+        <td class="center">90초</td>
+        <td class="right"><b>2,500,000원</b></td>
+        <td class="center">기본 2,000,000 + 초과 30초 500,000</td>
+      </tr>
+      <tr class="example">
+        <td>롱폼 2분</td>
+        <td class="center">가로</td>
+        <td class="center">120초</td>
+        <td class="right"><b>3,000,000원</b></td>
+        <td class="center">기본 2,000,000 + 초과 60초 1,000,000</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="pn">- 1 -</div>
+</div>
+
+<!-- ========== PAGE 2 ========== -->
+<div class="page">
+
+  <div class="header-bar">
+    <div>
+      <div class="brand-name">INFINITY LAB</div>
+      <div class="brand-sub">AI 콘텐츠 제작 전문</div>
+    </div>
+    <div class="doc-label">
+      AI 영상 제작 서비스 단가 안내
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top: 8px;">이용 안내 및 계약 조건</div>
+
+  <div class="note">
+    <b>1. 금액 기준</b><br>
+    &nbsp;&nbsp;&nbsp;상기 금액은 모두 <b>부가가치세(VAT) 별도</b>입니다. 세금계산서 발행 가능.<br><br>
+
+    <b>2. 제작 방식</b><br>
+    &nbsp;&nbsp;&nbsp;최신 AI 생성 모델(이미지·영상 특화 모델 혼용)을 활용하며, 기획부터 납품까지 전 과정을 직접 진행합니다.<br>
+    &nbsp;&nbsp;&nbsp;제품 이미지, 브랜드 컬러, 로고 등 클라이언트 소유 자료 제공 시 <b>브랜드 맞춤형</b>으로 제작합니다.<br><br>
+
+    <b>3. 수정 정책</b><br>
+    &nbsp;&nbsp;&nbsp;수정은 건당 <b>1회 포함</b> (기획 방향 변경 없는 범위 내).<br>
+    &nbsp;&nbsp;&nbsp;추가 수정 시 회당 <span class="highlight">50,000원</span> 별도 청구합니다.<br><br>
+
+    <b>4. 납기 일정</b><br>
+    &nbsp;&nbsp;&nbsp;의뢰일로부터 <b>영업일 기준 7~10일 이내</b> 납품 (수량·복잡도에 따라 별도 협의 가능).<br><br>
+
+    <b>5. 결제 조건</b><br>
+    &nbsp;&nbsp;&nbsp;계약금 <b>50% 선금 착수</b>, 잔금 <b>50% 납품 완료 후</b> 지급.<br><br>
+
+    <b>6. 별도 협의 사항</b><br>
+    &nbsp;&nbsp;&nbsp;TVCF · 2분 이상 장편 · 실사 촬영 혼합 · 특수 형식의 경우 별도 협의 후 안내드립니다.<br><br>
+
+    <b>7. 단가표 유효기간</b><br>
+    &nbsp;&nbsp;&nbsp;본 안내서의 단가는 <b>발행일로부터 30일</b> 유효합니다. 이후 단가는 변동될 수 있으며, 재확인 요청 시 최신 단가를 안내드립니다.
+  </div>
+
+  <div class="section-title">추가 문의 · 커스텀 견적 안내</div>
+
+  <div class="note" style="margin-bottom:0;">
+    아래 항목에 해당하는 경우 <b>맞춤 견적</b>으로 별도 제안드립니다.<br><br>
+    &nbsp;&nbsp;&nbsp;・ 월 정기 계약 (숏폼 월 4건 / 8건 / 12건 이상 패키지)<br>
+    &nbsp;&nbsp;&nbsp;・ 광고 캠페인 단위 대량 제작 (5편 이상 일괄 의뢰)<br>
+    &nbsp;&nbsp;&nbsp;・ 실사 촬영 + AI 편집 혼합 방식<br>
+    &nbsp;&nbsp;&nbsp;・ 플랫폼별 최적화 포맷 동시 납품 (9:16 + 16:9 + 1:1)<br>
+    &nbsp;&nbsp;&nbsp;・ 자체 브랜드 가이드라인 준수가 필요한 경우<br>
+    &nbsp;&nbsp;&nbsp;・ 기타 표준 단가 외 특수 요건
+  </div>
+
+  <div class="footer-area">
+    <div class="footer-block">
+      <div class="footer-label">공급사</div>
+      <div class="footer-value">
+        <b>인피니티랩 (INFINITY LAB)</b><br>
+        사업자번호 750-28-01850<br>
+        서울특별시 종로구 창경궁로35길 1<br>
+        대표 홍민재
+      </div>
+    </div>
+    <div class="contact-box">
+      <div class="ctitle">문의 · 견적 요청</div>
+      <div class="cname">홍민재</div>
+      <div class="cinfo">
+        sewha1217@naver.com<br>
+        infinitylab.biz@gmail.com<br>
+        <span style="font-size:7.5pt;color:#aaa;">메일로 문의 주시면 24시간 내 회신드립니다.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pn">- 2 -</div>
+</div>
+
+<script>
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  const el = document.getElementById('issueDate');
+  if (el) el.textContent = y + '년 ' + m + '월 ' + day + '일';
+</script>
+
+</body>
+</html>
